@@ -1,0 +1,113 @@
+{
+  "description": "Folios to fetch with scripts/fetch_scans.py, for sources without a IIIF manifest. Read by fetch_scans.py only.",
+  "description_de": "Folien, die scripts/fetch_scans.py für Quellen ohne IIIF-Manifest lädt. Wird nur von fetch_scans.py gelesen.",
+  "state": "2026-11-26",
+  "sources": [
+    {
+      "siglum": "Halb 45",
+      "library": "Herzog August Bibliothek Wolfenbüttel, Halberstadt Domschatz Inv. 45 (hbs-ds-in-45)",
+      "type": "hab",
+      "dir": "mss/ed000566",
+      "viewer": "https://diglib.hab.de/wdb.php?pointer=23&dir=mss%2Fed000566",
+      "folios": [
+        "10r",
+        "10v",
+        "11r",
+        "12r",
+        "13v",
+        "23v",
+        "26r",
+        "27r",
+        "30v"
+      ]
+    },
+    {
+      "siglum": "Wo 491",
+      "library": "Herzog August Bibliothek Wolfenbüttel, Cod. Guelf. 491 Helmst.",
+      "type": "hab",
+      "dir": "mss/491-helmst",
+      "viewer": "https://diglib.hab.de/?db=mss&list=ms&id=491-helmst",
+      "folios": [
+        "12r",
+        "17v",
+        "18r",
+        "83v",
+        "84r"
+      ]
+    },
+    {
+      "siglum": "NY 905",
+      "library": "Geese Book, Morgan Library MS M.905 (Arizona State University project site)",
+      "type": "zoomify",
+      "viewer": "https://geesebook.asu.edu/volumes.htm",
+      "volumes": [
+        {
+          "volume": 1,
+          "folios": [
+            "21r",
+            "22r",
+            "25v",
+            "26v",
+            "27r",
+            "30r",
+            "38v"
+          ]
+        },
+        {
+          "volume": 2,
+          "folios": [
+            "42r",
+            "42v",
+            "91r"
+          ]
+        }
+      ],
+      "note": "Both volumes are numbered from 1r. The requested folios do not collide, so files carry no volume prefix; add file_prefix per volume if they ever do.",
+      "note_de": "Beide Bände sind ab 1r gezählt. Die gewünschten Folien kollidieren nicht, daher haben die Dateien kein Bandpräfix; bei Kollision file_prefix je Band setzen."
+    },
+    {
+      "siglum": "MüU 156",
+      "library": "Universitätsbibliothek der LMU München, 2° Cod. ms. 156 (Cim. 100)",
+      "type": "pdf",
+      "url": "https://epub.ub.uni-muenchen.de/11079/1/Cim._100.pdf",
+      "pdf_pages": {
+        "24r": 52,
+        "24v": 53,
+        "77v": 159,
+        "103v": 207,
+        "145r": 290,
+        "251r": 503,
+        "252r": 505
+      },
+      "foliation": "Red Roman numerals on the recto pages (original foliation). The PDF has one image per page, 532 pages, no folio labels; page = PDF page number.",
+      "foliation_de": "Rote römische Zahlen auf den Rectoseiten (ursprüngliche Foliierung). Das PDF hat ein Bild je Seite, 532 Seiten, keine Folio-Angaben; page = PDF-Seitenzahl."
+    },
+    {
+      "siglum": "MüU 156 pencil-foliation",
+      "review_only": true,
+      "library": "Same PDF as MüU 156",
+      "type": "pdf",
+      "url": "https://epub.ub.uni-muenchen.de/11079/1/Cim._100.pdf",
+      "pdf_pages": {
+        "24r": 48,
+        "24v": 49,
+        "77v": 155
+      },
+      "foliation": "Pencil numbers (modern, written on the verso pages) run two ahead of the Roman numerals between PDF pages 48 and 160 and agree with them from page 204 on. Only the folios that differ are listed; they go to --review-dir, not into the app.",
+      "foliation_de": "Die Bleistiftzahlen (modern, auf den Versoseiten) liegen zwischen PDF-Seite 48 und 160 um zwei vor den römischen Zahlen und stimmen ab Seite 204 mit ihnen überein. Nur die abweichenden Folien sind aufgeführt; sie gehen nach --review-dir, nicht in die App."
+    },
+    {
+      "siglum": "La 263",
+      "library": "Bibliothèque municipale de Laon, ms. 263",
+      "url": "https://bibliotheque-numerique.ville-laon.fr/idurl/1/1461",
+      "type": "manual",
+      "folios": [
+        "21v",
+        "22r",
+        "106r"
+      ],
+      "how": "Fetched 2026-11-26 in a browser session after a person passed the site's slider check: the viewer page (/viewer/1461/) holds the page list in `viewer.json_data.tiles` (keys such as b024086201_ms263_0021v); each page is an IIIF image, <@id>/full/max/0/default.jpg. fetch_scans.py skips 'manual' entries; repeat the steps in a browser for more folios.",
+      "how_de": "Am 2026-11-26 in einer Browser-Sitzung geladen, nachdem eine Person die Slider-Abfrage der Seite bestanden hatte: Die Viewer-Seite (/viewer/1461/) hält die Seitenliste in `viewer.json_data.tiles` (Schlüssel wie b024086201_ms263_0021v); jede Seite ist ein IIIF-Bild, <@id>/full/max/0/default.jpg. fetch_scans.py überspringt 'manual'-Einträge; für weitere Folien die Schritte im Browser wiederholen."
+    }
+  ]
+}

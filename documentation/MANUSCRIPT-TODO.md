@@ -108,7 +108,7 @@ The rest need a pin set by the person who checks them (Manuscripts view → alig
 
 | Manuscript | Lead |
 |---|---|
-| Wo 491 | HAB `diglib.hab.de/mss/491-helmst/start.htm` — no IIIF found; 5 folios needed (12r, 17v, 18r, 83v, 84r) |
+| Wo 491 | HAB `diglib.hab.de/mss/491-helmst/start.htm` — no IIIF found; 5 folios needed (12r, 17v, 18r, 83v, 84r). **Downloaded 2026-11-26** to `ui/public/scans/Wo 491/` (see 2.5.1) |
 | Ass 695 | Internet Culturale (ICCU) — no manifest at the guessed URL; viewer is JavaScript |
 | AugW 13 | UB Augsburg via `urn:nbn:de:bvb:384-uba003097-3` (6 folios) |
 | Bo 7 | `museibologna.it/musica/viewschedatwbca/&path=/images/ripro/gaspari/_Q/Q007/` (9 folios) |
@@ -116,8 +116,30 @@ The rest need a pin set by the person who checks them (Manuscripts view → alig
 | La 263, Or 201, Mil 25 | library viewers (Laon `idurl/1/1461`; Biblissima `…mdata3c5074c6…`; Veneranda) — probably IIIF behind JavaScript: open the viewer, look for "Manifest" / the IIIF icon in the browser's network tab |
 | Ma 19421, Ma 20-4 | Biblioteca Digital Hispánica refuses scripted access (HTTP 403); use a browser |
 | Ut 417 | Utrecht manifests look like `objects.library.uu.nl/manifest/iiif/v2/1874-<id>`: find the object id of Hs 417 in the catalogue |
-| NY 905 | "Geese Book" project site `geesebook.asu.edu`; the Morgan record `themorgan.org/manuscript/159920` |
-| MüU 156 | LMU repository `epub.ub.uni-muenchen.de/11079/`: one ~1 GB PDF, no IIIF — convert to images |
+| NY 905 | "Geese Book" project site `geesebook.asu.edu`; the Morgan record `themorgan.org/manuscript/159920`. **Downloaded 2026-11-26** (10 folios of volumes I and II, tiles stitched; see 2.5.1) |
+| MüU 156 | LMU repository `epub.ub.uni-muenchen.de/11079/`: one 1.3 GB PDF (532 page images), no IIIF. **7 folios extracted 2026-11-26** (see 2.5.1; the foliation question is open there) |
+
+### 2.5.1 Folios fetched by script (state 2026-11-26)
+
+`python3 scripts/fetch_scans.py` downloads the single folios listed in `scripts/scan_sources.json` and writes them as
+`ui/public/scans/<siglum>/<folio>.jpg` (long edge 2600 px; `--full-dir <folder>` also keeps the unchanged originals).
+It handles three kinds of server (La 263 is recorded as a `manual` entry: its site asks for a human check, so a person passed it in a browser): the HAB viewer (`diglib.hab.de`), Zoomify tile pyramids (Geese Book) and a local PDF
+of page images (`--pdf`). Existing files are skipped, so the script can be re-run.
+
+| Siglum | Folios | How | Check done 2026-11-26 |
+|---|---|---|---|
+| Halb 45 (HAB `ed000566`, Halberstadt Domschatz Inv. 45) | 10r 10v 11r 12r 13v 23v 26r 27r 30v | full-size JPEG, folio found by the viewer's image list | folio number read on 10r |
+| Wo 491 | 12r 17v 18r 83v 84r | same | folio number read on 12r |
+| NY 905 (Geese Book) | vol. I: 21r 22r 25v 26v 27r 30r 38v; vol. II: 42r 42v 91r | 1960 × 2720 px tiles stitched; folio found by the page list of the project site | printed folio number read on 21r (xxi) and 42r (xlij) |
+| MüU 156 (LMU 2° Cod. ms. 156) | 24r 24v 77v 103v 145r 251r 252r | PDF pages 52, 53, 159, 207, 290, 503, 505 | red Roman foliation read on every page |
+| La 263 | 21v 22r 106r | fetched by hand: a person passed the site's slider check in Chrome, then the full-size IIIF images (`…/full/max/0/default.jpg`) were saved from the viewer's page list | printed folio number read on 106r; 21v and 22r are facing pages |
+
+**Decision 1 (MüU 156, foliation), 2026-11-26, by the owner of the Neume Viewer.** The manuscript carries two foliations:
+red Roman numerals on the recto pages (original) and pencil numbers on the verso pages (modern). Between PDF pages 48
+and 160 the pencil numbers run two ahead of the Roman ones (Roman 24r = pencil 26); from page 204 on they agree. The
+Viewer follows the **Roman numerals**, so `ui/public/scans/MüU 156/` stays as extracted. The pencil reading of 24r, 24v
+and 77v (PDF pages 48, 49, 155) remains available through the `MüU 156 pencil-foliation` entry of
+`scripts/scan_sources.json` (`--review-dir`); it is not used by the app.
 
 ### 2.6 Fixes that belong in monodi+ (not in this app)
 
