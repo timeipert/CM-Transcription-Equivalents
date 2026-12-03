@@ -267,23 +267,8 @@
       }
     },
     {
-      "name": "Pa 14452: Gallica labels every scan \"NP\"; nothing is guessed until one pin anchors the count",
+      "name": "Pa 14452: every Gallica canvas is \"NP\" and shows an opening; the label rule names both pages from the position and leaves repeated photographs unnamed",
       "manuscript": "Pa 14452",
-      "expect": {
-        "canvas": {
-          "139r": null,
-          "140r": null
-        }
-      }
-    },
-    {
-      "name": "Pa 14452: one pin (scan 12 is 139r) aligns every unnumbered page after it",
-      "manuscript": "Pa 14452",
-      "alignment": {
-        "pins": {
-          "12": "139r"
-        }
-      },
       "expect": {
         "canvas": {
           "139r": "NP",
@@ -291,10 +276,11 @@
           "140r": "NP"
         },
         "canvasIndex": {
-          "139r": 12,
-          "139v": 13,
-          "140r": 14,
-          "145v": 25
+          "139r": 144,
+          "139v": 145,
+          "140r": 146,
+          "236r": 341,
+          "247v": 365
         }
       }
     },

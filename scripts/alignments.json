@@ -2,13 +2,6 @@
  "_about": "Default pins and data types of a source (a user's own pins win), shipped as `alignments` in index.json by scripts/refresh_data.py. A pin names which canvas (0-based position in the manifest) shows which folio. 'note' and 'note_de' are only for people.",
  "_about_de": "Voreingestellte Pins und Datentypen einer Quelle (eigene Pins der Nutzer haben Vorrang), von scripts/refresh_data.py als `alignments` in index.json ausgeliefert. Ein Pin legt fest, welcher Canvas (0-basierte Position im Manifest) welches Folio zeigt. 'note' und 'note_de' sind nur für Menschen.",
  "alignments": {
-  "Pa 14452": {
-   "dataType": "foliated",
-   "pins": {
-    "12": "139r"
-   },
-   "note": "Every Gallica label is 'NP'; scan 12 is 139r (checked by the test scenario)."
-  },
   "Mü 29307(2": {
    "dataType": "foliated",
    "pins": {

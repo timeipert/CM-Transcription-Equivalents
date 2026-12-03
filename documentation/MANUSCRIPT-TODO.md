@@ -40,7 +40,7 @@ test count (1141) and the build were not re-run on 2026-11-05. Two names in this
 | **Roman folio numbers** ("CVIIv") are read as folios. Be 40608 was placed by counting and was off by 2–4 scans; all 41 pages match by label | `ui/src/utils/folioAlignment.js` |
 | A **pin re-anchors the scans before it** too (before the 2026-10-15 rework, scans ahead of the pin kept claiming folios the pin contradicts, so "2v" stayed on the old scan) | same |
 | Report of folios without a scan, per manuscript | `node ui/scripts/coverage-report.mjs` |
-| **Built-in alignments**: pins for Pa 14452, Mü 29307(2, Mü 5539, Nau I and Ei 610 (pages 609 and 610 swapped, added 2026-11-13) ship with the app (`alignments` in `index.json`, built from `scripts/alignments.json`); a user's own pin on the same scan wins; listed read-only under Settings → Alignment. Tested by 3 scenarios and a check that every shipped pin hits a real scan | `scripts/alignments.json`, `ui/src/stores/settings.js` |
+| **Built-in alignments**: pins for Mü 29307(2, Mü 5539, Nau I and Ei 610 (pages 609 and 610 swapped, added 2026-11-13) ship with the app (`alignments` in `index.json`, built from `scripts/alignments.json`); a user's own pin on the same scan wins; listed read-only under Settings → Alignment. Tested by 3 scenarios and a check that every shipped pin hits a real scan | `scripts/alignments.json`, `ui/src/stores/settings.js` |
 | **Corrected manifests reach existing users**: a link saved in someone's browser stays (it may be their own), unless the data lists it under `replaces` (done for Abb 7, Pro 12, Lo 4) | `ui/src/stores/iiif.js` |
 
 On 2026-10-15 all 1141 tests passed and the app built. `scripts/manifests.json` is the place for manifest decisions and `scripts/alignments.json` the place for default pins (state 2026-11-03); the
@@ -70,7 +70,7 @@ Counting scans cannot know where the numbering starts; one pin fixes a whole man
 | Mü 29307(2 | scan `(0005)` = **2r** (the manifest has only 9 scans: **4v has no scan**) |
 | Mü 5539 | scan `(0142)` = **69r** (on the registered manifest bsb00042722; as the assistant reports it — confirm on the image) |
 | Nau I | scan `phys_Chorbuch_0025` = **13r** (the printed volume's foliation differs from the manuscript's; see p. 280) |
-| Pa 14452 | every Gallica label is "NP"; one pin (the existing scenario: scan 12 = 139r) places all 243 pages |
+| Pa 14452 | no pin since 2026-12-03: the pin "scan 12 = 139r" was wrong (scan 12 shows an opening of the gradual, about 7v/8r). Every canvas shows an opening and four are photographed twice; the label rule in `ui/src/config/iiifRules.js` names the pages from the position (section 6) |
 | Mü 4101, Sal 20, Pia 65, Sol 596 | placed by counting only; check one known page each |
 
 The rest need a pin set by the person who checks them (Manuscripts view → alignment review), or an entry in `scripts/alignments.json` once the value is known. State 2026-11-05: `scripts/alignments.json` also holds pins for Mü 4101 and Pia 65 (see section 6). A user cannot delete a built-in pin, only pin that scan to another folio (or to "not a page").
@@ -207,5 +207,7 @@ and 77v (PDF pages 48, 49, 155) remains available through the `MüU 156 pencil-f
 | Pia 65 | pages shifted | pin: canvas 117, scan 118, is 151v (from the report; not checked on the image) |
 | Pst 121, RoC 1741 | only sequences in the notation documentation | the export holds 31 tropes each; the build includes them |
 | Vat 3797 | line numbers shifted by 4 | rule `rubric_page_break` for this source (`scripts/analysis_rules.json`) |
-| To 18 | pages shifted | **open**: the manifest labels run without a gap; one known page (scan label and folio) is needed |
+| To 18 | pages shifted | fixed 2026-12-03 by a label rule (`iiifRules.js`): the transcription's folio is DIAMM's leaf + 2 up to DIAMM 51 and + 1 from DIAMM 74 on (11 chants compared on the images); DIAMM 52 to 73 and the flyleaves name no folio; the transcription's 1r to 2r have no image |
+| Mod 16 | pages shifted (reported 2026-12-03: under 5v the viewer showed 7v) | fixed 2026-12-03 by a label rule: transcription = DIAMM + 2 for DIAMM openings up to 12 (its 5v to 14v), equal from DIAMM 76 on (its 77r to 82r); DIAMM 13 to 75 name no folio |
+| Pa 14452 | pages shifted (reported 2026-12-03: under 139v the viewer showed 9v/10) | fixed 2026-12-03 by a label rule: canvas 143 is 138v/139r, canvases 204, 225, 232 and 255 repeat the one before; the wrong built-in pin was removed |
 | Vce 56 | pages shifted | **open**: the manifest labels jump at 2r → 3v and 22 more places; whether labels are wrong or scans are missing needs a known page after each jump |

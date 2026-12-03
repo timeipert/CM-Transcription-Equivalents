@@ -296,3 +296,28 @@ describe('Dar 868: a manifest whose canvases are all labelled "-"', () => {
         expect(seen).toEqual([['b', 1]]);
     });
 });
+
+describe('transcriptions that count the leaves differently from the library (checked on the images 2026-12-03)', () => {
+    const named = (source, labels) => parseManifest(v2(labels.map(l => canvasV2(l, 's'))), { labelRule: labelRuleFor(source) }).map(p => p.folio);
+
+    it('Mod 16: DIAMM openings up to leaf 12 are two leaves higher, from 76 on equal, in between unnamed', () => {
+        expect(named('Mod 16', ['003v-004r', '012v-013r', '013v-014r', '075v-076r', '076v-077r']))
+            .toEqual(['5v', '6r', '14v', '15r', 'DIAMM 013v-014r', 'DIAMM 075v-076r', '76v', '77r']);
+    });
+
+    it('To 18: DIAMM pages up to leaf 51 are two leaves higher, from 74 on one higher, in between and flyleaves unnamed', () => {
+        expect(named('To 18', ['001r', '008v', '051v', '052r', '073v', '074v', '175r', 'Ir', 'Titre']))
+            .toEqual(['3r', '10v', '53v', 'DIAMM 052r', 'DIAMM 073v', '75v', '176r', 'DIAMM Ir', 'DIAMM Titre']);
+    });
+
+    it('Pa 14452: openings named from the position, repeated photographs left as "NP"', () => {
+        const folios = named('Pa 14452', Array.from({ length: 263 }, () => 'NP'));
+        expect(folios.slice(142, 145)).toEqual(['NP', '138v', '139r']);       // canvas 142 is not named, 143 is 138v/139r
+        const at = canvas => folios.slice(143 + 2 * (canvas - 143) - [204, 225, 232, 255].filter(r => r < canvas).length).slice(0, 2);
+        expect(at(203)).toEqual(['198v', '199r']);
+        expect(at(204)).toEqual(['NP', '199v']);                              // the repeat, then 199v/200r
+        expect(at(205)).toEqual(['199v', '200r']);
+        expect(at(256)).toEqual(['247v', '248r']);
+        expect(folios[folios.length - 1]).toBe('NP');
+    });
+});
